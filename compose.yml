@@ -1,0 +1,14 @@
+name: openproject
+services:
+    openproject:
+        ports:
+            - 8080:80
+        container_name: openproject
+        environment:
+            - SECRET_KEY_BASE=secret
+            - OPENPROJECT_HOST__NAME=localhost:8080
+            - OPENPROJECT_HTTPS=false
+        volumes:
+            - /var/lib/openproject/pgdata:/var/openproject/pgdata
+            - /var/lib/openproject/assets:/var/openproject/assets
+        image: openproject/openproject:16
